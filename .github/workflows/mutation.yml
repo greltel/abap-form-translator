@@ -14,4 +14,4 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
-      - uses: greltel/abap-mutation-testing@main
+      - uses: greltel/abap-mutation-testing@v1
