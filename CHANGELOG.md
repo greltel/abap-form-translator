@@ -6,10 +6,17 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- Test for the language fallback with a target language that sorts after the
+  default one (Greek, `G`). Only German (`D`) was covered, which never reaches
+  the branch that replaces the English text.
+- Test for an unresolved logon language with the fallback switched off: the
+  default language is then the target language, not a fallback.
+
 ### Changed
 - The user context test runs off-stack as well: open-abap-xco implements the
   XCO language API since its PR #47, so the `skip` list in `abap_transpile.json`
-  is gone and all 43 transpilable tests execute on every push.
+  is gone and all 45 transpilable tests execute on every push.
 
 ## [2.0.0] - 2026-09
 
