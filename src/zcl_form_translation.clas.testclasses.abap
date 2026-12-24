@@ -327,10 +327,13 @@ CLASS ltc_get_translations DEFINITION FINAL
 
     METHODS setup.
 
-    "! Loads three rows: TITLE in English and German, FOOTER in English only.
+    "! Loads four rows: TITLE in English, German and Greek, FOOTER in English only.
+    "! German sorts before the default language and Greek after it, so the two
+    "! reach the merge from opposite sides of the English row.
     METHODS given_standard_rows.
 
     METHODS given_both_langs_then_target  FOR TESTING.
+    METHODS given_target_after_e_then_wins FOR TESTING.
     METHODS given_gap_then_default_lang   FOR TESTING.
     METHODS given_no_fallback_then_1_row  FOR TESTING.
     METHODS given_2nd_call_then_buffered  FOR TESTING.
@@ -364,6 +367,7 @@ CLASS ltc_get_translations IMPLEMENTATION.
 
     rows = VALUE #( ( form = 'ZTEST' fieldname = 'TITLE'  langu = 'E' descr = 'Invoice' )
                     ( form = 'ZTEST' fieldname = 'TITLE'  langu = 'D' descr = 'Rechnung' )
+                    ( form = 'ZTEST' fieldname = 'TITLE'  langu = 'G' descr = 'Timologio' )
                     ( form = 'ZTEST' fieldname = 'FOOTER' langu = 'E' descr = 'Thank you' ) ).
 
     environment->insert_test_data( rows ).
@@ -381,6 +385,20 @@ CLASS ltc_get_translations IMPLEMENTATION.
         exp = 'Rechnung'
         act = result[ fieldname = 'TITLE' ]-descr
         msg = `When both languages exist the target language must win` ).
+  ENDMETHOD.
+
+  METHOD given_target_after_e_then_wins.
+    " --- ARRANGE
+    given_standard_rows( ).
+
+    " --- ACT
+    DATA(result) = cut->read( formname = 'ZTEST' langu = 'G' ).
+
+    " --- ASSERT
+    cl_abap_unit_assert=>assert_equals(
+        exp = 'Timologio'
+        act = result[ fieldname = 'TITLE' ]-descr
+        msg = `A target language sorting after the default one must replace the English text` ).
   ENDMETHOD.
 
   METHOD given_gap_then_default_lang.
