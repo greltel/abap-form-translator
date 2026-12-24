@@ -12,11 +12,13 @@ All notable changes to this project are documented here. The format follows
   the branch that replaces the English text.
 - Test for an unresolved logon language with the fallback switched off: the
   default language is then the target language, not a fallback.
+- Test for a text exactly as long as its MaxLength, which fits and must not
+  raise the truncation warning.
 
 ### Changed
 - The user context test runs off-stack as well: open-abap-xco implements the
   XCO language API since its PR #47, so the `skip` list in `abap_transpile.json`
-  is gone and all 45 transpilable tests execute on every push.
+  is gone and all 46 transpilable tests execute on every push.
 
 ## [2.0.0] - 2026-09
 
