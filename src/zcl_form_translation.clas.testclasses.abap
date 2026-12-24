@@ -342,6 +342,7 @@ CLASS ltc_get_translations DEFINITION FINAL
     METHODS given_lower_form_then_found   FOR TESTING.
     METHODS given_no_langu_then_logon_lang FOR TESTING.
     METHODS given_no_logon_langu_then_dflt FOR TESTING.
+    METHODS given_no_logon_no_fb_then_dflt FOR TESTING.
 
 ENDCLASS.
 
@@ -523,6 +524,23 @@ CLASS ltc_get_translations IMPLEMENTATION.
         exp = 'Invoice'
         act = result[ fieldname = 'TITLE' ]-descr
         msg = `When the platform cannot resolve the logon language the default language must be read` ).
+  ENDMETHOD.
+
+  METHOD given_no_logon_no_fb_then_dflt.
+    " --- ARRANGE
+    given_standard_rows( ).
+    cut = NEW lth_translation_reader( NEW ltd_fixed_user_context( VALUE #( ) ) ).
+
+    " --- ACT
+    " With the fallback on, the English rows would be read either way.
+    DATA(result) = cut->read( formname        = 'ZTEST'
+                              enable_fallback = abap_false ).
+
+    " --- ASSERT
+    cl_abap_unit_assert=>assert_equals(
+        exp = 2
+        act = lines( result )
+        msg = `Without a logon language the default one is the target, even with the fallback off` ).
   ENDMETHOD.
 
 ENDCLASS.

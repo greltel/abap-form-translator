@@ -46,7 +46,7 @@ program picks them up at runtime — no SE63, no transport for a changed label.
   translation into another language straight from the list.
 * **Authorization:** read and maintenance access is governed by one authorization
   object, `ZFORMTRA`, checked in CDS access control and in the behavior implementation.
-* **Tested:** 67 ABAP Unit tests, 44 of which also run outside SAP on every push.
+* **Tested:** 68 ABAP Unit tests, 45 of which also run outside SAP on every push.
 
 ![2026-03-07 23-40-52](https://github.com/user-attachments/assets/becf5ae2-4df8-4431-baca-0b66c9ba50a2)
 
@@ -232,11 +232,11 @@ classes (friends of the handler), EML is reserved for two smoke tests.
 
 ## Tests
 
-67 ABAP Unit tests run in ADT:
+68 ABAP Unit tests run in ADT:
 
 | Class | Tests | Covers |
 |---|---|---|
-| `ZCL_FORM_TRANSLATION` | 18 | RTTI mapping, truncation, language resolution, fallback, buffer |
+| `ZCL_FORM_TRANSLATION` | 19 | RTTI mapping, truncation, language resolution, fallback, buffer |
 | `ZCL_FORM_TRANS_RULES` | 25 | every validation and copy rule, including ambiguity |
 | `ZCL_FORM_TRANS_USER_CONTEXT` | 1 | forwards the logon language |
 | `ZBP_I_FORM_TRANS` | 23 | global authorization, validations, feature control, Copy Language, save sequence |
@@ -251,7 +251,7 @@ without an SAP system:
     npm run check
 
 `check` runs abaplint (Clean ABAP rules plus a syntax check against the released
-ABAP Cloud API) and all 44 transpiled tests of `ZCL_FORM_TRANSLATION`,
+ABAP Cloud API) and all 45 transpiled tests of `ZCL_FORM_TRANSLATION`,
 `ZCL_FORM_TRANS_RULES` and `ZCL_FORM_TRANS_USER_CONTEXT`, backed by an in-memory
 SQLite database so SELECT and `CL_OSQL_TEST_ENVIRONMENT` behave as in the system.
 Nothing is skipped off-stack. The behavior pool tests need the RAP runtime and
