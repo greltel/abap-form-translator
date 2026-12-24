@@ -44,6 +44,7 @@ CLASS ltc_rules DEFINITION FINAL
     METHODS given_text_over_len_then_cut   FOR TESTING.
     METHODS given_len_0_then_no_cut        FOR TESTING.
     METHODS given_text_under_len_then_ok   FOR TESTING.
+    METHODS given_text_at_len_then_ok      FOR TESTING.
     METHODS given_upper_keys_then_valid    FOR TESTING.
     METHODS given_lower_form_then_invalid  FOR TESTING.
     METHODS given_lower_field_then_invalid FOR TESTING.
@@ -131,6 +132,15 @@ CLASS ltc_rules IMPLEMENTATION.
         act = zcl_form_trans_rules=>is_text_truncated( description = 'Hi'
                                                        maxlength   = 50 )
         msg = `Text shorter than MaxLength must not be flagged` ).
+  ENDMETHOD.
+
+  METHOD given_text_at_len_then_ok.
+    DATA(is_truncated) = zcl_form_trans_rules=>is_text_truncated( description = 'Invoice'
+                                                                  maxlength   = 7 ).
+
+    cl_abap_unit_assert=>assert_false(
+        act = is_truncated
+        msg = `Text exactly as long as MaxLength fits and must not be flagged as truncated` ).
   ENDMETHOD.
 
   METHOD given_upper_keys_then_valid.
